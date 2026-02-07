@@ -1,0 +1,220 @@
+/* CardPreview.css */
+.card-preview-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    overflow: visible;
+    /* Allow it to be seen */
+    perspective: 1000px;
+}
+
+/* 
+  Actual printable card size at 300DPI 
+  85.6mm x 53.98mm -> Approx 1011px x 638px
+*/
+.id-card-container {
+    /* Using a scale wrapper to handle the responsive preview without affecting the exportable DOM */
+    transform-origin: top center;
+    transition: transform 0.3s ease;
+}
+
+.id-card {
+    width: 1011px;
+    height: 638px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border-radius: 36px;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    color: #1e293b;
+}
+
+/* Premium Background */
+.card-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 10% 20%, rgb(248, 250, 252) 0%, rgb(241, 245, 249) 100%);
+    z-index: 0;
+}
+
+.card-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(225deg, rgba(99, 102, 241, 0.08) 0%, transparent 60%);
+    border-radius: 0 36px 36px 0;
+}
+
+.card-content {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.card-header {
+    padding: 30px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: #0f172a;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.brand-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0f172a;
+}
+
+.card-type-badge {
+    background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+    padding: 8px 24px;
+    border-radius: 99px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+}
+
+/* Main Body */
+.card-body {
+    flex: 1;
+    padding: 10px 48px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+}
+
+/* Photo */
+.photo-frame {
+    width: 240px;
+    height: 240px;
+    border-radius: 24px;
+    background: #e2e8f0;
+    border: 6px solid #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #94a3b8;
+}
+
+/* Info */
+.info-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.user-identity {
+    margin-bottom: 12px;
+}
+
+.user-name {
+    font-size: 42px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+
+.user-role {
+    font-size: 22px;
+    font-weight: 600;
+    color: #6366f1;
+    /* Accent */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.attributes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.attr-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.attr-label {
+    min-width: 80px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.attr-value {
+    font-size: 19px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.attr-value.address {
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+/* Footer */
+.card-footer {
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    border-top: 1px solid #e2e8f0;
+}
